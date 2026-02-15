@@ -1,4 +1,4 @@
-import { Box, Button, ButtonGroup, IconButton, Typography } from '@mui/material';
+import { Box, Button, IconButton, MenuItem, Select, Typography } from '@mui/material';
 import { ChevronLeft, ChevronRight, Today } from '@mui/icons-material';
 import { ToolbarProps, View } from 'react-big-calendar';
 
@@ -19,20 +19,14 @@ export default function CalendarToolbar({ label, onNavigate, onView, view }: Too
 
       <Typography variant="h6">{label}</Typography>
 
-      <ButtonGroup size="small">
-        <Button
-          variant={view === 'month' ? 'contained' : 'outlined'}
-          onClick={() => onView('month' as View)}
-        >
-          Month
-        </Button>
-        <Button
-          variant={view === 'week' ? 'contained' : 'outlined'}
-          onClick={() => onView('week' as View)}
-        >
-          Week
-        </Button>
-      </ButtonGroup>
+      <Select
+        value={view}
+        onChange={(e) => onView(e.target.value as View)}
+        size="small"
+      >
+        <MenuItem value="month">Month</MenuItem>
+        <MenuItem value="week">Week</MenuItem>
+      </Select>
     </Box>
   );
 }
